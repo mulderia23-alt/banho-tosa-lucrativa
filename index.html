@@ -95,6 +95,16 @@ summary{font-weight:700;cursor:pointer}details p{color:var(--suave);margin-top:8
 .barra-fixa a{display:block;max-width:560px;margin:0 auto;background:linear-gradient(135deg,#ff7a45,var(--coral2));color:#fff;text-decoration:none;text-align:center;font-weight:850;padding:16px;border-radius:14px}
 footer{text-align:center;color:var(--suave);font-size:.85rem;padding:20px 0 40px}
 .namein{width:100%;padding:17px 18px;font-size:1.05rem;border:2px solid var(--linha);border-radius:14px;margin:18px 0 14px;background:#fff}
+
+.vant{display:grid;gap:12px;margin:20px 0}
+.vant-item{display:flex;gap:14px;background:var(--papel);border:1.5px solid var(--linha);border-radius:var(--raio);padding:16px 18px;text-align:left}
+.vant-item .icone{flex:none;width:44px;height:44px;border-radius:12px;background:#e9f4ef;display:grid;place-items:center;font-size:1.3rem}
+.vant-item b{display:block}.vant-item p{color:var(--suave);font-size:.94rem}
+.risco{background:#fdf0ec;border:1.5px solid #f2c9bd;border-radius:20px;padding:24px 22px;margin:22px 0;text-align:left}
+.risco h3{color:var(--vermelho);font-size:1.25rem;margin-bottom:12px}
+.risco li{margin:0 0 10px 20px}
+.perda-num{background:var(--petrol2);color:#fff;border-radius:20px;padding:24px 22px;text-align:center;margin:20px 0}
+.perda-num .big{font-size:2rem;font-weight:900;color:#ffb38f}
 </style>
 </head>
 <body>
@@ -177,6 +187,30 @@ footer{text-align:center;color:var(--suave);font-size:.85rem;padding:20px 0 40px
 <div class="legenda" id="caption">1 clique na raça, preço na tela</div>
 <div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
 
+<h2 class="titulo-tela" style="margin-top:30px">Quem usa o app, joga outro jogo</h2>
+<div class="vant">
+<div class="vant-item"><div class="icone">🐾</div><div><b>Preço certo por raça, em 1 clique</b><p>Shih-tzu, golden, maltês, poodle, yorkshire, spitz, labrador, bulldog — sem chutar e sem copiar o concorrente.</p></div></div>
+<div class="vant-item"><div class="icone">🧮</div><div><b>A conta feita antes de passar o preço</b><p>Produto, água, luz, seu tempo e sua margem separados. Você sabe quanto sobra em cada banho.</p></div></div>
+<div class="vant-item"><div class="icone">💬</div><div><b>Detalhamento que o cliente respeita</b><p>Ele vê o que está pagando e para de pedir desconto. Você manda pronto no WhatsApp, com o nome da sua loja.</p></div></div>
+<div class="vant-item"><div class="icone">📅</div><div><b>Pacote mensal e cliente que volta</b><p>4 banhos com desconto calculado sem perder lucro, agenda e lembrete de retorno automático.</p></div></div>
+<div class="vant-item"><div class="icone">💰</div><div><b>Você sabe se tirou seu salário</b><p>Controle do mês com entrou, saiu e sobrou — com número, não com sensação.</p></div></div>
+</div>
+
+<div class="risco">
+<h3>⚠️ E se você continuar sem o app?</h3>
+<ul>
+<li><b>Continua competindo com quem cobra R$ 30</b> — e nessa corrida, quem ganha é o aluguel, a água e a luz, não você.</li>
+<li><b>Continua dando desconto sem conta</b> — cada “faz por menos?” sai direto do seu lucro, sem você perceber.</li>
+<li><b>Continua sem saber quanto cobrar por raça</b> — golden e maltês não custam o mesmo, mas no chute o preço sai igual.</li>
+<li><b>Cliente some e não volta</b> — sem lembrete de retorno, cada semana você recomeça do zero.</li>
+<li><b>No fim do mês, a frase se repete:</b> “não estou conseguindo tirar nem o meu salário”.</li>
+</ul>
+</div>
+<div class="perda-num">
+<p>Com as suas respostas, continuar do jeito de hoje pode custar</p>
+<div class="big" id="perdaAno">R$ 0</div>
+<p>em um ano ficando na mesa. O app custa <b style="color:#fff">R$ 37 uma única vez</b>.</p>
+</div>
 <div class="promo">
 <div style="font-weight:900;letter-spacing:1.5px">🔥 PROMOÇÃO DO DIA</div>
 <p style="margin-top:8px">Hoje sai por <b>R$ 37</b> — pagamento único, sem mensalidade. Quando o relógio zerar, volta ao preço cheio.</p>
@@ -273,6 +307,7 @@ function diagnostico(){const n=numeros();
  document.getElementById('comVal').textContent='R$ '+n.lucroCom.toLocaleString('pt-BR');
  document.getElementById('diag-mes').textContent='R$ '+(n.lucroCom-n.lucroSem).toLocaleString('pt-BR');
  document.getElementById('diag-ano').textContent='R$ '+((n.lucroCom-n.lucroSem)*12).toLocaleString('pt-BR');
+ document.getElementById('perdaAno').textContent='R$ '+((n.lucroCom-n.lucroSem)*12).toLocaleString('pt-BR');
  ir('tela-diagnostico');
  setTimeout(()=>{document.getElementById('semBar').style.width=Math.round(n.lucroSem/n.lucroCom*100)+'%';document.getElementById('comBar').style.width='100%';},350);}
 const caps=['1 clique na raça, preço na tela','A conta completa: produto, água, luz, tempo e seu lucro','Pacote mensal fechado sem perder lucro','Agenda com lembrete de retorno automático','Controle do mês: entrou, saiu, sobrou'];
