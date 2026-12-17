@@ -65,7 +65,26 @@ footer{padding:34px 0 116px;text-align:center;color:var(--muted);font-size:13.5p
 .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(253,246,236,.97);border-top:1px solid #eadfce;padding:11px 16px calc(11px + env(safe-area-inset-bottom));z-index:10}
 .sticky a{display:block;max-width:560px;margin:0 auto;background:linear-gradient(135deg,#ff7a45,var(--coral-d));color:#fff;text-decoration:none;text-align:center;font-family:Sora,Arial,sans-serif;font-weight:800;font-size:16.5px;padding:16px;border-radius:14px}
 @media(min-width:760px){.sticky{display:none}footer{padding-bottom:44px}.hero h1{font-size:42px}h2.title{font-size:33px}}
-.paws{font-size:20px;letter-spacing:4px;text-align:center;margin-bottom:14px}.toast{background:#eaf4f0;border:1px solid #bfe0d4;color:var(--petrol-d);border-radius:12px;padding:11px 15px;text-align:center;font-weight:700;margin-bottom:16px;animation:pop .35s}@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}.namein{width:100%;padding:16px 18px;font-size:17px;border:2px solid #eadfce;border-radius:14px;margin-bottom:12px;font-family:Inter,Arial,sans-serif}</style>
+.paws{font-size:20px;letter-spacing:4px;text-align:center;margin-bottom:14px}.toast{background:#eaf4f0;border:1px solid #bfe0d4;color:var(--petrol-d);border-radius:12px;padding:11px 15px;text-align:center;font-weight:700;margin-bottom:16px;animation:pop .35s}@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}.namein{width:100%;padding:16px 18px;font-size:17px;border:2px solid #eadfce;border-radius:14px;margin-bottom:12px;font-family:Inter,Arial,sans-serif}
+.phone{width:min(300px,80vw);aspect-ratio:9/19;margin:0 auto;background:#10201d;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(8,63,58,.35);position:relative}
+.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#10201d;border-radius:0 0 14px 14px;z-index:3}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:#fdf6ec}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s,transform .7s;transform:scale(1.04)}
+.screen img.on{opacity:1;transform:scale(1)}
+.dots{text-align:center;margin-top:16px}.dots span{display:inline-block;width:9px;height:9px;border-radius:99px;background:#d8c9ae;margin:0 4px;transition:.3s}.dots span.on{background:var(--coral);width:26px}
+.caption{text-align:center;font-weight:700;color:var(--petrol-d);margin-top:10px;font-size:17px;min-height:26px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:600px;margin:0 auto}
+.vs>div{border-radius:22px;padding:24px 18px;text-align:center}
+.vs .sem{background:#fff;border:2px solid #f0c9b8}.vs .com{background:linear-gradient(160deg,#0d5c55,#083f3a);color:#fff}
+.vs .val{font-family:Sora,Arial,sans-serif;font-size:30px;font-weight:800;margin:8px 0}
+.vs .sem .val{color:#c0392b}.vs .com .val{color:#ffb38f}
+.barra{height:14px;background:#eee2cf;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.barra div{height:100%;border-radius:99px;width:0;transition:width 1.2s ease}
+.promo{background:linear-gradient(135deg,#f45d2c,#d94a1f);color:#fff;border-radius:22px;padding:24px;text-align:center;max-width:600px;margin:0 auto;box-shadow:0 16px 36px rgba(217,74,31,.4)}
+.promo .timer{font-family:Sora,Arial,sans-serif;font-size:38px;font-weight:800;letter-spacing:2px}
+#final{display:none}
+.reveal{animation:up .6s ease both}@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
@@ -128,6 +147,37 @@ footer{padding:34px 0 116px;text-align:center;color:var(--muted);font-size:13.5p
 <div class="result"><b>💰 Controle do mês</b><br>Entrou: R$ 6.480<br>Saiu (aluguel, água, luz, produto): R$ 2.910<br><b>Sobrou para você: R$ 3.570</b></div>
 </div>
 </div></section>
+<div id="final">
+<section><div class="wrap">
+<h2 class="title" id="finalTitle">Seu resultado</h2>
+<p class="lead" id="finalLead"></p>
+<div class="vs">
+<div class="sem"><b>😰 SEM o app</b><div class="val" id="semVal">R$ 0</div><p>de lucro estimado por mês, do jeito que você cobra hoje</p><div class="barra"><div id="semBar" style="background:#e07a5f"></div></div></div>
+<div class="com"><b>🐾 COM o app</b><div class="val" id="comVal">R$ 0</div><p>de lucro estimado por mês, com preço certo por raça e pacote mensal</p><div class="barra"><div id="comBar" style="background:#ffb38f"></div></div></div>
+</div>
+<p class="lead" id="diffTxt" style="margin-top:20px;font-weight:700;color:var(--petrol-d)"></p>
+</div></section>
+
+<section><div class="wrap">
+<h2 class="title">O app na sua mão, tela a tela</h2>
+<p class="lead">Passando sozinho, do jeitinho que você vai usar todo dia.</p>
+<div class="phone"><div class="screen" id="screen">
+<img src="assets/mockup-racas.webp" alt="Grade de raças com preço" class="on">
+<img src="assets/tela-conta.webp" alt="Conta do preço do Golden" loading="lazy">
+<img src="assets/tela-pacote.webp" alt="Pacote mensal" loading="lazy">
+<img src="assets/tela-agenda.webp" alt="Agenda e lembrete de retorno" loading="lazy">
+<img src="assets/tela-controle.webp" alt="Controle do mês" loading="lazy">
+</div></div>
+<div class="caption" id="caption">1 clique na raça, preço na tela</div>
+<div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+</div></section>
+
+<section><div class="wrap"><div class="promo">
+<div style="font-weight:800;letter-spacing:1.5px">🔥 PROMOÇÃO DO DIA</div>
+<p style="margin:8px 0">Hoje o Banho &amp; Tosa Lucrativa sai por <b>R$ 37</b> — pagamento único, sem mensalidade. Quando o relógio zerar, volta ao preço cheio.</p>
+<div class="timer" id="timer">--:--:--</div>
+<p style="font-size:14px;opacity:.92">Termina hoje à meia-noite. Depois, só no preço cheio.</p>
+</div></div></section>
 <section id="oferta"><div class="wrap">
 <h2 class="title">Comece hoje</h2>
 <div class="offer-card">
@@ -162,6 +212,7 @@ footer{padding:34px 0 116px;text-align:center;color:var(--muted);font-size:13.5p
 <details><summary>E se eu não gostar?</summary><p>Você tem 15 dias de garantia, com reembolso de 100% do valor pago.</p></details>
 </div></section>
 
+</div>
 <footer><div class="wrap">© 2026 Banho &amp; Tosa Lucrativa<br>Ferramenta de precificação e gestão. Os preços de referência devem ser ajustados à sua região e aos seus custos.</div></footer>
 <div class="sticky"><a href="#quiz">Fazer o teste rápido →</a></div>
 
@@ -213,6 +264,14 @@ function diagnostico(){
  :'<p>Seu preço médio já está acima da referência — agora o jogo é fechar pacote mensal e parar de dar desconto sem conta.</p>')+
  '<p><strong style="color:#fff">O Banho &amp; Tosa Lucrativa faz essa conta por raça, em 1 clique, e monta o detalhamento para o cliente.</strong></p>'+
  '<a class="cta" href="#oferta" style="margin-top:14px">VER COMO FUNCIONA</a></div>';
+ const lucroSem=Math.round(caes*4*preco*0.35),lucroCom=Math.round(caes*4*65*0.55)+Math.round(caes*0.3*4*65*0.85*0.55);
+ document.getElementById('finalTitle').textContent='Resultado do teste'+(nomeLoja?' — '+nomeLoja:'');
+ document.getElementById('finalLead').textContent='Com '+caes+' cães por semana cobrando em média R$ '+preco+', veja a diferença que o preço certo faz no seu mês:';
+ document.getElementById('semVal').textContent='R$ '+lucroSem.toLocaleString('pt-BR');
+ document.getElementById('comVal').textContent='R$ '+lucroCom.toLocaleString('pt-BR');
+ document.getElementById('diffTxt').textContent='Diferença: +R$ '+(lucroCom-lucroSem).toLocaleString('pt-BR')+' por mês — R$ '+((lucroCom-lucroSem)*12).toLocaleString('pt-BR')+' em um ano.';
+ const f=document.getElementById('final');f.style.display='block';f.classList.add('reveal');
+ setTimeout(()=>{document.getElementById('semBar').style.width=Math.round(lucroSem/lucroCom*100)+'%';document.getElementById('comBar').style.width='100%';},300);
  d.scrollIntoView({behavior:'smooth'});
 }
 mostrar();
@@ -240,6 +299,12 @@ function calc(r){
  document.getElementById('wa').textContent='🐾 Olá! Aqui é do '+(nomeLoja||'Banho & Tosa Lucrativa')+'.\nO banho completo do seu '+r.nome+' fica R$ '+r.preco+', com shampoo profissional, hidratação, corte de unhas e limpeza de ouvido.\nFechando o pacote mensal com 4 banhos, sai por R$ '+pacote+'.\nQuer que eu já reserve o horário dele?';
 }
 calc(racas[0]);
+const caps=['1 clique na raça, preço na tela','A conta completa: produto, água, luz, tempo e seu lucro','Pacote mensal fechado sem perder lucro','Agenda com lembrete de retorno automático','Controle do mês: entrou, saiu, sobrou'];
+let tela=0;const imgs=document.querySelectorAll('#screen img'),dots=document.querySelectorAll('#dots span');
+setInterval(()=>{imgs[tela].classList.remove('on');dots[tela].classList.remove('on');tela=(tela+1)%imgs.length;imgs[tela].classList.add('on');dots[tela].classList.add('on');document.getElementById('caption').textContent=caps[tela];},2800);
+function tick(){const agora=new Date(),fim=new Date(agora);fim.setHours(23,59,59,999);let s=Math.max(0,Math.floor((fim-agora)/1000));const hh=String(Math.floor(s/3600)).padStart(2,'0'),mm=String(Math.floor(s%3600/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');const el=document.getElementById('timer');if(el)el.textContent=hh+':'+mm+':'+ss;}
+tick();setInterval(tick,1000);
+
 </script>
 </body>
 </html>
