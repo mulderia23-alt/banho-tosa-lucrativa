@@ -66,7 +66,7 @@ footer{padding:34px 0 116px;text-align:center;color:var(--muted);font-size:13.5p
 .sticky a{display:block;max-width:560px;margin:0 auto;background:linear-gradient(135deg,#ff7a45,var(--coral-d));color:#fff;text-decoration:none;text-align:center;font-family:Sora,Arial,sans-serif;font-weight:800;font-size:16.5px;padding:16px;border-radius:14px}
 @media(min-width:760px){.sticky{display:none}footer{padding-bottom:44px}.hero h1{font-size:42px}h2.title{font-size:33px}}
 .paws{font-size:20px;letter-spacing:4px;text-align:center;margin-bottom:14px}.toast{background:#eaf4f0;border:1px solid #bfe0d4;color:var(--petrol-d);border-radius:12px;padding:11px 15px;text-align:center;font-weight:700;margin-bottom:16px;animation:pop .35s}@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}.namein{width:100%;padding:16px 18px;font-size:17px;border:2px solid #eadfce;border-radius:14px;margin-bottom:12px;font-family:Inter,Arial,sans-serif}
-.phone{width:min(300px,80vw);aspect-ratio:9/19;margin:0 auto;background:#10201d;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(8,63,58,.35);position:relative}
+.phone{width:min(300px,80vw);aspect-ratio:9/16;margin:0 auto;background:#10201d;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(8,63,58,.35);position:relative}
 .phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#10201d;border-radius:0 0 14px 14px;z-index:3}
 .screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:#fdf6ec}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s,transform .7s;transform:scale(1.04)}
@@ -232,7 +232,7 @@ const recompensas=['Boa! 🐾','Isso aí!','Quase lá…','Você está indo bem!
 const qArea=document.getElementById('qArea'),bar=document.getElementById('bar');
 function mostrar(){
  if(passo===-1){bar.style.width='4%';qArea.innerHTML='<div class="q">Qual é o nome do seu pet shop?</div><input class="namein" id="nomeLoja" placeholder="Ex.: Pet Shop da Maria" maxlength="40"><button class="cta" onclick="comecar()">COMEÇAR O TESTE →</button><p class="micro">O resultado sai personalizado com o nome da sua loja</p>';return;}
- if(passo===4){autoridade();return;}
+ if(passo===4&&!window.__aut){window.__aut=1;autoridade();return;}
  if(passo>=perguntas.length){loading();return;}
  bar.style.width=(passo/perguntas.length*100)+'%';
  const p=perguntas[passo];
@@ -246,7 +246,7 @@ function responder(i){resp[passo]=i;passo++;
  qArea.prepend(t);setTimeout(()=>t.remove(),1600);}
 function autoridade(){
  bar.style.width='50%';
- qArea.innerHTML='<div class="q" style="text-align:center">“Aqui o banho e tosa é muito desvalorizado. As pessoas não querem pagar.”</div><p style="text-align:center;color:var(--muted);font-size:16.5px;margin-bottom:18px">Essa frase se repete em centenas de comentários de quem trabalha com banho e tosa. <strong>Você não está sozinha nisso</strong> — e o problema quase nunca é o seu trabalho. É o preço sem conta por trás.</p><button class="cta" onclick="passo++;mostrar()">CONTINUAR</button>';
+ qArea.innerHTML='<div class="q" style="text-align:center">“Aqui o banho e tosa é muito desvalorizado. As pessoas não querem pagar.”</div><p style="text-align:center;color:var(--muted);font-size:16.5px;margin-bottom:18px">Essa frase se repete em centenas de comentários de quem trabalha com banho e tosa. <strong>Você não está sozinha nisso</strong> — e o problema quase nunca é o seu trabalho. É o preço sem conta por trás.</p><button class="cta" onclick="mostrar()">CONTINUAR</button>';
 }
 function loading(){
  bar.style.width='100%';
