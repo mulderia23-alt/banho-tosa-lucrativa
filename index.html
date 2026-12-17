@@ -208,7 +208,7 @@ function diagnostico(){
  const referencia=65,perdaMes=Math.max(0,(referencia-preco))*caes*4,perdaAno=perdaMes*12;
  document.getElementById('quizBox').style.display='none';
  const d=document.getElementById('diagArea');d.style.display='block';
- d.innerHTML= '<div class="diag"><h2 style="color:#fff">Resultado do teste'+(nomeLoja?' — '+nomeLoja:'')+'</h2>'+
+ d.innerHTML='<div class="diag"><h2 style="color:#fff">Resultado do teste'+(nomeLoja?' — '+nomeLoja:'')+'</h2>'+
  (perdaMes>0?'<p>Você atende cerca de '+caes+' cães por semana cobrando em média R$ '+preco+' no porte pequeno. Com a conta de custo feita, a referência desse banho é R$ 65.</p><div class="big">R$ '+perdaMes.toLocaleString('pt-BR')+'/mês</div><p>É o que pode estar ficando na mesa: (R$ 65 − R$ '+preco+') × '+caes+' cães × 4 semanas. Em um ano, são <strong style="color:#fff">R$ '+perdaAno.toLocaleString('pt-BR')+'</strong> — o aluguel, a água e a luz saindo do seu lucro.</p>'
  :'<p>Seu preço médio já está acima da referência — agora o jogo é fechar pacote mensal e parar de dar desconto sem conta.</p>')+
  '<p><strong style="color:#fff">O Banho &amp; Tosa Lucrativa faz essa conta por raça, em 1 clique, e monta o detalhamento para o cliente.</strong></p>'+
@@ -237,10 +237,7 @@ racas.forEach((r,i)=>{
 function calc(r){
  const custo=r.produto+r.agua+Math.round(r.tempo*0.35),lucro=r.preco-custo,pacote=Math.round(r.preco*4*0.85);
  document.getElementById('result').innerHTML='<b>'+r.nome+' — banho completo: R$ '+r.preco+'</b><br>Produto R$ '+r.produto+' · Água/luz R$ '+r.agua+' · Seu tempo ('+r.tempo+' min) R$ '+Math.round(r.tempo*0.35)+'<br><b>Seu lucro nesse banho: R$ '+lucro+'</b><br>Pacote mensal (4 banhos): <b>R$ '+pacote+'</b> — desconto calculado sem perder lucro.';
- document.getElementById('wa').textContent='🐾 Olá! Aqui é do Banho & Tosa Lucrativa.
-O banho completo do seu '+r.nome+' fica R$ '+r.preco+', com shampoo profissional, hidratação, corte de unhas e limpeza de ouvido.
-Fechando o pacote mensal com 4 banhos, sai por R$ '+pacote+'.
-Quer que eu já reserve o horário dele?';
+ document.getElementById('wa').textContent='🐾 Olá! Aqui é do '+(nomeLoja||'Banho & Tosa Lucrativa')+'.\nO banho completo do seu '+r.nome+' fica R$ '+r.preco+', com shampoo profissional, hidratação, corte de unhas e limpeza de ouvido.\nFechando o pacote mensal com 4 banhos, sai por R$ '+pacote+'.\nQuer que eu já reserve o horário dele?';
 }
 calc(racas[0]);
 </script>
